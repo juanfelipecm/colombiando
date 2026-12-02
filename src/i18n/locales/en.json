@@ -189,12 +189,26 @@
     },
     "donation": {
       "title": "Donation",
-      "description": "If you want to make a donation, please complete this form.",
-      "points": {
-        "1": "We currently have donations enabled via bank transfer at Bancolombia.",
-        "2": "Fill out the form to access the bank account details.",
-        "3": "Request that we contact you for corporate donations, questions and support."
+      "breb": {
+        "title": "Donate with Bre-B key",
+        "text": "Donate to"
       },
+      "qr": {
+        "title": "Donate by QR",
+        "text": "Scan the QR code from your bank's app.",
+        "button": "View QR",
+        "close": "Close",
+        "alt": "Bre-B QR code to donate to Colombiando, key @colombiando"
+      },
+      "bank": {
+        "title": "Donate by bank transfer",
+        "accountLabel": "Savings account No."
+      },
+      "contact": {
+        "title": "Write to us for donation certificates, corporate donations and other questions"
+      },
+      "copy": "Copy",
+      "copied": "Copied!",
       "button": "Donate"
     },
     "contact": {
@@ -247,4 +261,3 @@
     "button": "Subscribe to Newsletter"
   }
 }
-
