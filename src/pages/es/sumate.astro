@@ -4,6 +4,7 @@ import Accordion from '../../components/Accordion.astro';
 import AccordionItem from '../../components/AccordionItem.astro';
 import bgImage from '../../assets/images/hero-colombiando-nosotras.jpg';
 import NewsletterSignup from '../../components/NewsletterSignup.astro';
+import DonationOptions from '../../components/DonationOptions.astro';
 import { useTranslations } from '../../i18n/utils';
 
 const t = useTranslations('es');
@@ -27,19 +28,7 @@ const t = useTranslations('es');
       </div>
     <Accordion class="lg:w-3/5">
       <AccordionItem title={t('joinUs.donation.title')} color="blue">
-        <div class="flex flex-col gap-4">
-          <p class="text-sm">
-            {t('joinUs.donation.description')}
-          </p>
-          <ul class="text-sm list-disc list-inside space-y-2 ml-4">
-            <li>{t('joinUs.donation.points.1')}</li>
-            <li>{t('joinUs.donation.points.2')}</li>
-            <li>{t('joinUs.donation.points.3')}</li>
-          </ul>
-          <div class="mt-4">
-            <NewsletterSignup variant="yellow" formId="3XXq4V" buttonText={t('joinUs.donation.button')} />
-          </div>                    
-        </div>
+        <DonationOptions lang="es" />
       </AccordionItem>
 
       <AccordionItem title={t('joinUs.contact.title')} color="blue">

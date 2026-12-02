@@ -1,0 +1,169 @@
+---
+import Button from './Button.astro';
+import NewsletterSignup from './NewsletterSignup.astro';
+import { useTranslations } from '../i18n/utils';
+import type { Language } from '../i18n/config';
+
+interface Props {
+  lang: Language;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const brebKey = '@colombiando';
+const bank = {
+  holder: 'Fundación Ando País',
+  name: 'Bancolombia',
+  account: '582 000035 15',
+  nit: '901 853 056-0',
+};
+---
+
+<ol class="donation-options flex flex-col gap-8 text-sm">
+  <li class="flex gap-4">
+    <span class="step">1</span>
+    <div class="flex flex-col gap-2">
+      <h3 class="font-bold text-base md:text-lg">{t('joinUs.donation.breb.title')}</h3>
+      <p class="flex flex-wrap items-center gap-x-3 gap-y-2">
+        <span>{t('joinUs.donation.breb.text')}</span>
+        <span class="font-bold text-xl md:text-2xl text-colombiando-blue">{brebKey}</span>
+        <button type="button" class="copy-button" data-copy={brebKey} data-copied-label={t('joinUs.donation.copied')}>
+          {t('joinUs.donation.copy')}
+        </button>
+      </p>
+    </div>
+  </li>
+
+  <li class="flex gap-4">
+    <span class="step">2</span>
+    <div class="flex flex-col gap-3 items-start">
+      <h3 class="font-bold text-base md:text-lg">{t('joinUs.donation.qr.title')}</h3>
+      <p>{t('joinUs.donation.qr.text')}</p>
+      <Button variant="blue" type="button" data-qr-open>{t('joinUs.donation.qr.button')}</Button>
+    </div>
+  </li>
+
+  <li class="flex gap-4">
+    <span class="step">3</span>
+    <div class="flex flex-col gap-3">
+      <h3 class="font-bold text-base md:text-lg">{t('joinUs.donation.bank.title')}</h3>
+      <div class="bg-gray-50 p-5 rounded-xl space-y-1">
+        <p class="font-semibold">{bank.holder}</p>
+        <p>{bank.name}</p>
+        <p class="flex flex-wrap items-center gap-x-3 gap-y-2">
+          <span>{t('joinUs.donation.bank.accountLabel')} <span class="font-semibold">{bank.account}</span></span>
+          <button type="button" class="copy-button" data-copy={bank.account.replace(/\s/g, '')} data-copied-label={t('joinUs.donation.copied')}>
+            {t('joinUs.donation.copy')}
+          </button>
+        </p>
+        <p>NIT {bank.nit}</p>
+      </div>
+    </div>
+  </li>
+
+  <li class="flex gap-4">
+    <span class="step">4</span>
+    <div class="flex flex-col gap-3 items-start">
+      <h3 class="font-bold text-base md:text-lg">{t('joinUs.donation.contact.title')}</h3>
+      <NewsletterSignup variant="yellow" formId="3XXq4V" buttonText={t('joinUs.donation.button')} />
+    </div>
+  </li>
+</ol>
+
+<dialog class="qr-dialog" aria-label={t('joinUs.donation.qr.title')}>
+  <div class="flex flex-col items-center gap-4 p-4">
+    <img
+      src="/donacion-qr-breb.jpg"
+      alt={t('joinUs.donation.qr.alt')}
+      width="736"
+      height="1237"
+      loading="lazy"
+      class="w-auto max-h-[75vh] rounded-lg"
+    />
+    <Button variant="white" type="button" data-qr-close>{t('joinUs.donation.qr.close')}</Button>
+  </div>
+</dialog>
+
+<style>
+  .step {
+    flex-shrink: 0;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 9999px;
+    background-color: var(--colombiando-blue);
+    color: white;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .copy-button {
+    border: 1px solid var(--colombiando-blue);
+    color: var(--colombiando-blue);
+    border-radius: 9999px;
+    padding: 0.15rem 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 150ms, color 150ms;
+  }
+  .copy-button:hover,
+  .copy-button.copied {
+    background-color: var(--colombiando-blue);
+    color: white;
+  }
+  .qr-dialog {
+    margin: auto;
+    padding: 0;
+    border-radius: 1rem;
+    background: white;
+    max-width: calc(100vw - 2rem);
+  }
+  .qr-dialog::backdrop {
+    background: rgb(0 0 0 / 0.7);
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.copy-button').forEach((button) => {
+    const label = button.textContent?.trim() ?? '';
+    button.addEventListener('click', async () => {
+      const value = button.dataset.copy ?? '';
+      try {
+        await navigator.clipboard.writeText(value);
+      } catch {
+        // Fallback for browsers without the async clipboard API
+        const field = document.createElement('textarea');
+        field.value = value;
+        field.setAttribute('readonly', '');
+        field.style.position = 'fixed';
+        field.style.opacity = '0';
+        document.body.appendChild(field);
+        field.select();
+        document.execCommand('copy');
+        field.remove();
+      }
+      button.textContent = button.dataset.copiedLabel ?? label;
+      button.classList.add('copied');
+      setTimeout(() => {
+        button.textContent = label;
+        button.classList.remove('copied');
+      }, 2000);
+    });
+  });
+
+  const dialog = document.querySelector<HTMLDialogElement>('.qr-dialog');
+  if (dialog) {
+    document.querySelectorAll('[data-qr-open]').forEach((el) =>
+      el.addEventListener('click', () => dialog.showModal())
+    );
+    document.querySelectorAll('[data-qr-close]').forEach((el) =>
+      el.addEventListener('click', () => dialog.close())
+    );
+    // Close when clicking the backdrop
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+  }
+</script>

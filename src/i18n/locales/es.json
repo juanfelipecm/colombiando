@@ -189,12 +189,26 @@
     },
     "donation": {
       "title": "Donación",
-      "description": "Si quieres hacer una donación ya completa éste formulario.",
-      "points": {
-        "1": "Temporalmente tenemos habilitada las donaciones via transferencia bancaria en Bancolombia.",
-        "2": "Llena el formulario para acceder a los datos de la cuenta bancaria.",
-        "3": "Pide que te contactemos para donaciones corporativas, dudas y soporte."
+      "breb": {
+        "title": "Dona por llave de Bre-B",
+        "text": "Dona a"
       },
+      "qr": {
+        "title": "Dona por QR",
+        "text": "Escanea el QR desde la app de tu banco.",
+        "button": "Ver QR",
+        "close": "Cerrar",
+        "alt": "Código QR de Bre-B para donar a Colombiando, llave @colombiando"
+      },
+      "bank": {
+        "title": "Dona por transferencia bancaria",
+        "accountLabel": "Cuenta de Ahorros No."
+      },
+      "contact": {
+        "title": "Escríbenos para certificados de donación, donaciones corporativas y otras inquietudes"
+      },
+      "copy": "Copiar",
+      "copied": "¡Copiado!",
       "button": "Donar"
     },
     "contact": {
@@ -247,4 +261,3 @@
     "button": "Recibe el Boletín"
   }
 }
-
