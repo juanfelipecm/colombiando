@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    { "source": "/sumate", "destination": "/es/sumate/", "permanent": false },
+    { "source": "/sumate/", "destination": "/es/sumate/", "permanent": false }
+  ]
+}
